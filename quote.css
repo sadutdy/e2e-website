@@ -28,6 +28,7 @@ header{background:#fff;color:#0b4d1e;border-bottom:1px solid #dde6d6;box-shadow:
 #quote select option{background:var(--card);color:var(--text)}
 .qgo{display:block;margin:20px auto 0;border:0;border-radius:999px;padding:15px 54px;font:inherit;font-size:1.05rem;font-weight:800;color:#fff;background:linear-gradient(90deg,#5fa512,#0f7a34);cursor:pointer;box-shadow:0 10px 24px rgba(15,122,52,.35)}
 .qgo:hover{filter:brightness(1.08)}
+.qdone:focus{outline:none}
 .qdone h2{font-size:1.4rem;margin:0 0 6px}
 .qdone pre{white-space:pre-wrap;font:inherit;font-size:.93rem;background:var(--bg);border-radius:12px;padding:14px 16px;margin:10px 0 16px}
 .qact{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:10px}
