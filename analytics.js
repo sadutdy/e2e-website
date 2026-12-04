@@ -42,24 +42,25 @@
     var box = document.createElement("div");
     box.id = "consent";
     box.setAttribute("role", "dialog");
-    box.setAttribute("aria-label", "Analytics cookies");
-    box.style.cssText = "position:fixed;left:16px;right:16px;bottom:104px;max-width:380px;z-index:1000;" +
-      "background:#111b32;color:#fff;border:1px solid #2a3a63;border-radius:14px;padding:16px;" +
-      "font:14px/1.5 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)";
-    box.innerHTML = '<p style="margin:0 0 12px">May we use Google Analytics cookies to see how this site is used? ' +
-      '<a href="privacy.html" style="color:#e8b04b">Privacy</a></p>' +
-      '<div style="display:flex;gap:10px">' +
-      '<button type="button" data-c="yes" style="flex:1;padding:10px;border-radius:9px;border:1px solid #e8b04b;background:#e8b04b;color:#1a1405;font-weight:700;cursor:pointer">Accept</button>' +
-      '<button type="button" data-c="no" style="flex:1;padding:10px;border-radius:9px;border:1px solid #e8b04b;background:transparent;color:#fff;font-weight:700;cursor:pointer">Decline</button>' +
-      "</div>";
+    box.setAttribute("aria-label", "Cookie consent");
+    // Styled in src/site.css.
+    box.innerHTML = '<div class="consent-in"><p>May we use cookies to understand how our website is used and improve it? ' +
+      '<a href="/privacy.html">Privacy</a></p>' +
+      '<div class="consent-actions"><button type="button" data-c="no">Decline</button>' +
+      '<button type="button" data-c="yes">Accept</button></div></div>';
+    // Lets the page lift the WhatsApp button above the bar, whatever its height.
+    function fit() { document.documentElement.style.setProperty("--consent-h", box.offsetHeight + "px"); }
+    function close() { window.removeEventListener("resize", fit); box.remove(); document.documentElement.style.removeProperty("--consent-h"); }
     box.addEventListener("click", function (e) {
       var v = e.target.getAttribute("data-c");
       if (!v) return;
       save(v);
-      box.remove();
+      close();
       if (v === "yes") load(); else stop();
     });
     document.body.appendChild(box);
+    fit();
+    window.addEventListener("resize", fit);
   }
 
   document.addEventListener("click", function (e) {
