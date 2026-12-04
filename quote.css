@@ -1,0 +1,59 @@
+/* Green theme taken from the logo, plus the enquiry box. */
+:root{--ink:#08301a;--ink2:#0b4d1e;--gold:#8cc63f;--teal:#34a853;--wa:#168a45;--bg:#f4f7f0;--card:#fff;--text:#12241a;--muted:#55665a;--line:#dde6d6}
+@media (prefers-color-scheme: dark){:root{--bg:#0b140e;--card:#13201a;--text:#eef5ec;--muted:#9db0a2;--line:#23362a}}
+.eyebrow.dk{color:#3f7d0a}
+@media (prefers-color-scheme: dark){.eyebrow.dk{color:var(--gold)}}
+
+header{background:#fff;color:#0b4d1e;border-bottom:1px solid #dde6d6;box-shadow:0 2px 14px rgba(8,48,26,.08)}
+
+.qhero{background:radial-gradient(60% 80% at 88% 0,rgba(140,198,63,.35),transparent 60%),linear-gradient(160deg,#0b4d1e,#062313 75%);color:#fff;padding:116px 0 40px}
+.qhero h1{font-size:clamp(2rem,5vw,3.2rem);margin:10px 0 8px}
+.qlead{margin:0 0 26px;color:#d3e6cf;max-width:40em}
+.qcard{background:var(--card);color:var(--text);border-radius:20px;box-shadow:0 26px 60px rgba(0,0,0,.35);padding:0 22px 22px}
+.qtabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 -22px 20px;padding:10px 14px 0;scrollbar-width:thin}
+.qtabs button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px 12px;font:inherit;font-size:.86rem;font-weight:600;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
+.qtabs button i{font-style:normal;font-size:1.45rem;line-height:1}
+.qtabs button.on{color:var(--text);border-bottom-color:#5fa512}
+.qtabs button:focus-visible{outline:2px solid #5fa512;outline-offset:-2px}
+#quote{display:block}
+#quote[hidden],.qdone[hidden]{display:none}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.qwho{margin-top:12px;padding-top:14px;border-top:1px dashed var(--line)}
+.qwide{grid-column:span 2}
+.qf{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:9px 13px;min-width:0}
+.qf[hidden]{display:none}
+.qf:focus-within{border-color:#5fa512;box-shadow:0 0 0 2px rgba(95,165,18,.25)}
+.qf span{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#quote .qf input,#quote .qf select{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;padding:2px 0;margin:0;width:100%;min-width:0;outline:none;border-radius:0}
+#quote select option{background:var(--card);color:var(--text)}
+.qgo{display:block;margin:20px auto 0;border:0;border-radius:999px;padding:15px 54px;font:inherit;font-size:1.05rem;font-weight:800;color:#fff;background:linear-gradient(90deg,#5fa512,#0f7a34);cursor:pointer;box-shadow:0 10px 24px rgba(15,122,52,.35)}
+.qgo:hover{filter:brightness(1.08)}
+.qdone h2{font-size:1.4rem;margin:0 0 6px}
+.qdone pre{white-space:pre-wrap;font:inherit;font-size:.93rem;background:var(--bg);border-radius:12px;padding:14px 16px;margin:10px 0 16px}
+.qact{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:10px}
+.qlink{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+.qdone small{color:var(--muted)}
+.qmore{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;font-size:.86rem;color:#cfe3ca}
+.qmore a{text-decoration:none;color:#fff;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1)}
+
+section.promos{padding:34px 0 0}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pr a{text-decoration:none;color:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:4px;transition:transform .2s}
+.pr a:hover{transform:translateY(-3px)}
+.pr b{font-size:1.15rem}
+.pr span{font-size:.9rem;opacity:.92}
+.p1{background:linear-gradient(135deg,#0b4d1e,#3f8f1c)}
+.p2{background:linear-gradient(135deg,#0e5f66,#1f9a76)}
+.p3{background:linear-gradient(135deg,#31520b,#6a9c12)}
+@media(max-width:760px){
+  .pr{grid-template-columns:1fr}
+  .qcard{padding:0 14px 16px}
+  .qtabs{margin:0 -14px 16px}
+  .qgrid{grid-template-columns:1fr 1fr}
+  .qwide,.qwho .qf{grid-column:1/-1}
+  .qgo{width:100%}
+}
+@media(max-width:420px){.qgrid{grid-template-columns:1fr}.qwide{grid-column:auto}}
+.qtrap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.qpriv{text-align:center;margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+.qgo:disabled{opacity:.7;cursor:wait}

@@ -69,7 +69,7 @@
   }, true);
 
   document.addEventListener("submit", function (e) {
-    if (e.target.id === "lead") track("generate_lead");
+    if (e.target.id === "lead" || e.target.id === "quote") track("generate_lead");
   }, true);
 
   var choice = read();

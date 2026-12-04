@@ -348,6 +348,7 @@ footer b{color:#fff}
 .js .rev.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.js .rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="quote.css">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -364,34 +365,95 @@ footer b{color:#fff}
 </div></header>
 
 <main>
-<div class="hero">
-  <svg class="hero-art" viewBox="0 0 600 420" aria-hidden="true" fill="none">
-    <path d="M40 360Q230 40 560 150" stroke="#e8b04b" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 12"/>
-    <g stroke="#34d1bf" stroke-opacity=".35"><circle cx="40" cy="360" r="16"/><circle cx="560" cy="150" r="16"/><circle cx="300" cy="150" r="14"/></g>
-    <g fill="#fff"><circle cx="40" cy="360" r="7"/><circle cx="300" cy="150" r="6" fill="#34d1bf"/><circle cx="560" cy="150" r="7" fill="#e8b04b"/></g>
-    <g fill="#fff"><path d="M-28 -4L24 -4Q38 -4 42 0Q38 4 24 4L-28 4Z"/><path d="M-2 -4L-18 -34L-8 -34L16 -4Z"/><path d="M-2 4L-18 34L-8 34L16 4Z"/><path d="M-26 -3L-38 -15L-31 -15L-18 -3Z"/><path d="M-26 3L-38 15L-31 15L-18 3Z"/>
-      <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" path="M40 360Q230 40 560 150"/></g>
-  </svg>
-<div class="wrap">
+<div class="qhero">
+  <div class="wrap">
     <div class="eyebrow">Vythiri &middot; Wayanad &middot; Kerala</div>
-    <h1>Every journey, <em>end to end.</em></h1>
-    <p class="lead">Travel tickets, stays, pickups and paperwork from one desk in Vythiri. Tell us what you need. We reply on WhatsApp with clear options and prices.</p>
-    <div class="cta">
-      <a class="btn btn-wa" data-wa="Hi E2E, I want a Wayanad trip package." href="#">Get a package quote</a>
-      <a class="btn btn-line" href="tel:+919605841667">Call 9605841667</a>
+    <h1>Where do you want to go?</h1>
+    <p class="qlead">Tell us what you need. Our team prepares the options and price, and gets back to you. No login.</p>
+    <div class="qcard">
+      <div class="qtabs" id="qtabs" role="tablist" aria-label="What do you need?"></div>
+      <form id="quote">
+        <div class="qgrid" id="qfields"></div>
+        <div class="qgrid qwho">
+          <label class="qf"><span>Your name</span><input name="name" required autocomplete="name"></label>
+          <label class="qf"><span>Mobile / WhatsApp</span><input name="mobile" type="tel" required autocomplete="tel" placeholder="10-digit mobile number"></label>
+          <label class="qf qwide"><span>Anything else? (optional)</span><input name="notes" placeholder="Preferred time, budget, special needs"></label>
+        </div>
+        <input name="website" class="qtrap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="qgo" type="submit">Get my quote</button>
+        <p class="qpriv">We use your details to reply to your request. <a href="privacy.html">Privacy</a></p>
+      </form>
+      <div class="qdone" id="qdone" tabindex="-1" hidden>
+        <h2 id="qtitle">One more step: send it to us</h2>
+        <p>Your reference is <b id="qref"></b></p>
+        <pre id="qsummary"></pre>
+        <div class="qact">
+          <a class="btn btn-wa" id="qsend" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button type="button" class="qlink" id="qedit">Edit details</button>
+        </div>
+        <small id="qnote">We receive your request only after you send the WhatsApp message.</small>
+      </div>
     </div>
-    <div class="facts">
-      <div><b>Local hospitality roots</b>20+ years in Wayanad and the Gulf</div>
-      <div><b>One desk</b>Travel, stays and documents</div>
-      <div><b>WhatsApp first</b>Quick replies, simple follow-up</div>
+    <div class="qmore">
+      <span>Also at our desk:</span>
+      <a href="#" data-wa="Hi E2E, I need help with: Forex and money transfer">Money transfer</a>
+      <a href="#" data-wa="Hi E2E, I need help with: Certificate attestation">Attestation</a>
+      <a href="#" data-wa="Hi E2E, I need help with: Passport (new or renewal)">Passport</a>
+      <a href="#" data-wa="Hi E2E, I need help with: Insurance">Insurance</a>
+      <a href="#" data-wa="Hi E2E, I need help with: documents and registrations">Documents &amp; registrations</a>
     </div>
   </div>
 </div>
 
-<section class="partners" aria-label="Booking partners"><div class="wrap">
-  <div class="cap rev"><div class="eyebrow dk">Authorised booking partners</div><span>Fares and services through trusted platforms.</span></div>
-  <div class="logos rev" id="logos"></div>
+<section class="promos" aria-label="Quick links"><div class="wrap pr">
+  <a class="p1" href="#packages"><b>Wayanad holidays</b><span>Browse trip ideas and ask for your price</span></a>
+  <a class="p2" href="#" data-wa="Hi E2E, I want a group or family tour quote."><b>Family &amp; group tours</b><span>Tell us your group size and dates</span></a>
+  <a class="p3" href="tel:+919605841667"><b>Prefer to talk?</b><span>Call 9605841667</span></a>
 </div></section>
+
+<section class="pkg-sec" id="packages"><div class="wrap">
+  <div class="pkg-head rev">
+    <div class="head" style="margin:0">
+      <div class="eyebrow dk">Wayanad packages</div>
+      <h2>Pick a trip. We handle the rest.</h2>
+    </div>
+    <span class="demo-pill">Demo &middot; sample packages and prices</span>
+  </div>
+  <div class="pkg-tools rev">
+    <div class="pf" id="pf" role="group" aria-label="Filter packages"></div>
+    <select id="psort" aria-label="Sort packages"><option value="rec">Recommended</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+  <p class="pkg-note">Prices are per person on twin sharing, shown for demo only. Final quotes depend on dates, hotel and group size. Peak season (December, April and May) may cost more. Entry tickets and activities are extra unless stated.</p>
+  <details class="pkg-credits" id="pcred"><summary>Photo credits</summary><ul id="pcredList"></ul></details>
+</div></section>
+
+<dialog class="dlg" id="pdlg" aria-labelledby="dTitle"><div class="dlg-in">
+  <button class="dlg-x" type="button" id="dclose" aria-label="Close">&times;</button>
+  <div class="dgrid">
+    <div class="dmedia">
+      <div class="dmain"><img id="dImg" alt=""></div>
+      <div class="dthumbs" id="dThumbs"></div>
+      <div class="dcredit" id="dCredit"></div>
+      <div class="calc">
+        <div class="ppl"><small>From, per person (twin sharing)</small><b id="dPrice"></b></div>
+        <div class="crow"><span>Travellers</span><div class="step"><button type="button" id="dMinus" aria-label="Fewer travellers">&minus;</button><output id="dN">2</output><button type="button" id="dPlus" aria-label="More travellers">+</button></div></div>
+        <div class="crow"><label for="dDate" style="display:block;font-weight:600">Travel date</label><input type="date" id="dDate"></div>
+        <div class="tot"><small style="color:var(--muted)" id="dCalc"></small><b id="dTotal"></b></div>
+        <a class="btn btn-wa" href="#" id="dWa" data-wa="">Book on WhatsApp</a>
+      </div>
+    </div>
+    <div class="dbody">
+      <div class="dtags" id="dTags"></div>
+      <h3 id="dTitle"></h3>
+      <p class="dmeta" id="dMeta"></p>
+      <h4>Itinerary</h4>
+      <ol class="tl" id="dTl"></ol>
+      <div class="inex"><div><h4>Included</h4><ul class="y" id="dInc"></ul></div><div><h4>Not included</h4><ul class="n" id="dExc"></ul></div></div>
+      <p class="dwarn">Sample itinerary for demo. Attraction timings, entry rules, safari slots and trek permits depend on local authorities and weather, and some places can be closed at times. We confirm the final plan when you book.</p>
+    </div>
+  </div>
+</div></dialog>
 
 <section id="services" class="svcs">
   <div class="wrap head rev">
@@ -609,50 +671,6 @@ footer b{color:#fff}
   <div class="wrap"><div class="tabs2 rev" id="tabs2" role="tablist" aria-label="Choose a service"></div></div>
 </section>
 
-<section class="pkg-sec" id="packages"><div class="wrap">
-  <div class="pkg-head rev">
-    <div class="head" style="margin:0">
-      <div class="eyebrow dk">Wayanad packages</div>
-      <h2>Pick a trip. We handle the rest.</h2>
-    </div>
-    <span class="demo-pill">Demo &middot; sample packages and prices</span>
-  </div>
-  <div class="pkg-tools rev">
-    <div class="pf" id="pf" role="group" aria-label="Filter packages"></div>
-    <select id="psort" aria-label="Sort packages"><option value="rec">Recommended</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
-  </div>
-  <div class="pgrid" id="pgrid"></div>
-  <p class="pkg-note">Prices are per person on twin sharing, shown for demo only. Final quotes depend on dates, hotel and group size. Peak season (December, April and May) may cost more. Entry tickets and activities are extra unless stated.</p>
-  <details class="pkg-credits" id="pcred"><summary>Photo credits</summary><ul id="pcredList"></ul></details>
-</div></section>
-
-<dialog class="dlg" id="pdlg" aria-labelledby="dTitle"><div class="dlg-in">
-  <button class="dlg-x" type="button" id="dclose" aria-label="Close">&times;</button>
-  <div class="dgrid">
-    <div class="dmedia">
-      <div class="dmain"><img id="dImg" alt=""></div>
-      <div class="dthumbs" id="dThumbs"></div>
-      <div class="dcredit" id="dCredit"></div>
-      <div class="calc">
-        <div class="ppl"><small>From, per person (twin sharing)</small><b id="dPrice"></b></div>
-        <div class="crow"><span>Travellers</span><div class="step"><button type="button" id="dMinus" aria-label="Fewer travellers">&minus;</button><output id="dN">2</output><button type="button" id="dPlus" aria-label="More travellers">+</button></div></div>
-        <div class="crow"><label for="dDate" style="display:block;font-weight:600">Travel date</label><input type="date" id="dDate"></div>
-        <div class="tot"><small style="color:var(--muted)" id="dCalc"></small><b id="dTotal"></b></div>
-        <a class="btn btn-wa" href="#" id="dWa" data-wa="">Book on WhatsApp</a>
-      </div>
-    </div>
-    <div class="dbody">
-      <div class="dtags" id="dTags"></div>
-      <h3 id="dTitle"></h3>
-      <p class="dmeta" id="dMeta"></p>
-      <h4>Itinerary</h4>
-      <ol class="tl" id="dTl"></ol>
-      <div class="inex"><div><h4>Included</h4><ul class="y" id="dInc"></ul></div><div><h4>Not included</h4><ul class="n" id="dExc"></ul></div></div>
-      <p class="dwarn">Sample itinerary for demo. Attraction timings, entry rules, safari slots and trek permits depend on local authorities and weather, and some places can be closed at times. We confirm the final plan when you book.</p>
-    </div>
-  </div>
-</div></dialog>
-
 <section id="process"><div class="wrap">
   <div class="head rev">
     <div class="eyebrow dk">How it works</div>
@@ -663,6 +681,11 @@ footer b{color:#fff}
     <li><h3>We quote</h3><p>We reply with options and a clear price. Change anything you like.</p></li>
     <li><h3>Confirm and go</h3><p>Pay to confirm. You get your tickets, vouchers and pickup details.</p></li>
   </ol>
+</div></section>
+
+<section class="partners" aria-label="Booking partners"><div class="wrap">
+  <div class="cap rev"><div class="eyebrow dk">Authorised booking partners</div><span>Fares and services through trusted platforms.</span></div>
+  <div class="logos rev" id="logos"></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap cgrid">
@@ -677,12 +700,13 @@ footer b{color:#fff}
   </div>
   <form id="lead" class="rev">
     <label>Your name<input name="name" required autocomplete="name"></label>
-    <label>Service<select name="service" id="serviceSel"></select></label>
+    <label>Mobile / WhatsApp<input name="mobile" type="tel" required autocomplete="tel" pattern="[0-9+\(\) \-]{10,20}" title="At least 10 digits"></label>
+    <label class="full">Service<select name="service" id="serviceSel"></select></label>
     <label>Travel date (optional)<input type="date" name="date"></label>
     <label>Guests (optional)<input type="number" name="guests" min="1" inputmode="numeric"></label>
     <label class="full">Details<textarea name="notes" placeholder="Route, budget, anything else"></textarea></label>
     <button class="btn btn-wa full" type="submit" style="justify-content:center">Send on WhatsApp</button>
-    <div class="note full">Opens WhatsApp with your details filled in. Nothing is stored on this page. By sending you agree we may reply to you on WhatsApp about this enquiry.</div>
+    <div class="note full">Opens WhatsApp with your details filled in, and we keep a copy so we can reply. By sending you agree we may contact you about this enquiry. <a href="privacy.html">Privacy</a></div>
   </form>
 </div></section>
 </main>
@@ -965,5 +989,6 @@ document.getElementById("lead").addEventListener("submit",e=>{
   els.forEach(e=>io.observe(e));
 })();
 </script>
+<script src="quote.js"></script>
 </body>
 </html>
